@@ -1,177 +1,377 @@
 <!DOCTYPE html>
 <html lang="en">
+<!-- BEFORE LAUNCH, find and replace:
+     1) phone "555-0123" and "+12025550123"
+     2) Formspree "YOUR_ID"
+     3) Unsplash photos (marked SWAP)
+     4) sample reviews -->
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paul & Bash Property Landscape Services | San Jose</title>
-    <style>
-        /* Base Styles */
-        :root {
-            --primary-green: #2d5a27;
-            --light-green: #eef3eb;
-            --dark-text: #333;
-            --light-text: #fff;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            color: var(--dark-text);
-            line-height: 1.6;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Local SEO -->
+<title>Cruz Construction DC | Tile, Plumbing &amp; Remodeling in the DMV</title>
+<meta name="description" content="Tile, plumbing, and bathroom and kitchen remodeling in Washington DC, Maryland and Northern Virginia. 10+ years, transparent pricing, free estimates.">
+<meta property="og:title" content="Cruz Construction DC">
+<meta property="og:description" content="Tile, plumbing and renovations across the DMV. Free, transparent estimates.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---------- Base ---------- */
+:root{--ink:#111827;--navy:#1E3A5F;--line:#D9DEE5;--muted:#4B5563;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 1.0625rem/1.65 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
+img{display:block;width:100%;height:100%;object-fit:cover;background:#E5E9F0}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(2.3rem,5.5vw,3.9rem)}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.75rem}
+h3{font-size:1.25rem;margin-bottom:.6rem}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:5rem 0}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:2rem}
+.btn{display:inline-block;padding:.8rem 1.3rem;border:2px solid var(--navy);border-radius:3px;background:var(--navy);color:#fff;font:inherit;font-weight:600;text-decoration:none;text-align:center;cursor:pointer}
+.btn.alt{background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid #5B8DD6;outline-offset:2px}
 
-        h1, h2, h3 { margin: 0; }
-        
-        /* Navigation */
-        nav {
-            background-color: var(--primary-green);
-            color: var(--light-text);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* ---------- Progress bar and navbar ---------- */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--navy);z-index:30}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:1.5rem;padding:.8rem 0}
+.logo{font-weight:800;font-size:1.15rem;text-decoration:none;white-space:nowrap;margin-right:auto}
+.links{display:flex;gap:1.25rem;list-style:none}
+.links a,.tel{text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
+nav .btn{padding:.45rem .8rem;font-size:.95rem;white-space:nowrap}
 
-        nav h1 { font-size: 1.5rem; letter-spacing: 1px; }
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:4rem 0}
+.hero p{font-size:1.15rem;color:var(--muted);margin:1.25rem 0 2rem;max-width:50ch}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.trust{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem;font-weight:600}
+.tiled{position:relative;aspect-ratio:4/5}
+.tiled img{position:absolute;inset:0}
+/* "Grout lines" over the hero photo; delete this rule for a plain photo */
+.tiled::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 3px),#fff 0) 0 0/33.34% 100%,linear-gradient(transparent calc(100% - 3px),#fff 0) 0 0/100% 25%}
 
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80') center/cover;
-            color: var(--light-text);
-            text-align: center;
-            padding: 100px 20px;
-        }
+/* ---------- Stats ---------- */
+.stats{background:var(--navy);color:#fff;padding:2.5rem 0}
+.stats ul{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;list-style:none;text-align:center}
+.stats b{display:block;font-size:2.3rem;line-height:1.3;font-variant-numeric:tabular-nums}
 
-        .hero h2 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-        }
+/* ---------- Cards, slider, gallery ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.card{border:1px solid var(--line);border-radius:3px;padding:1.75rem}
+.card ul{padding-left:1.1rem;list-style:square;color:var(--muted);margin-bottom:1.25rem}
+.card a{color:var(--navy);font-weight:600}
+.ba{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;--pos:50%}
+.ba img{position:absolute;inset:0;pointer-events:none}
+.ba .before{filter:grayscale(1) sepia(.35) brightness(.7);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba i{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:#fff}
+.ba i::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;border:3px solid #fff;display:grid;place-items:center;font:800 1.2rem sans-serif;white-space:nowrap}
+.badge{position:absolute;top:1rem;left:1rem;background:var(--ink);color:#fff;padding:.25rem .75rem;font-size:.85rem;font-weight:600}
+.badge.r{left:auto;right:1rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0}
+.filters button{padding:.5rem 1rem;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+figure img{aspect-ratio:4/3;height:auto}
+figcaption{padding-top:.5rem;font-size:.95rem;font-weight:600}
+[hidden]{display:none!important}
+.sample{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.75rem}
+blockquote p{margin-bottom:1rem}
+cite{font-style:normal;font-weight:600}
 
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 30px auto;
-        }
+/* ---------- About, FAQ, form ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.split p{margin-bottom:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;align-content:start}
+.tags li{border:1px solid var(--navy);color:var(--navy);border-radius:3px;padding:.35rem .85rem;font-weight:600;font-size:.9rem}
+.narrow{max-width:760px}
+.item{border-bottom:1px solid var(--line)}
+.item h3{margin:0;letter-spacing:normal}
+.item button{display:flex;justify-content:space-between;gap:1rem;width:100%;padding:1.1rem 0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.05rem;font-weight:600;text-align:left;cursor:pointer}
+.item button::after{content:"+";color:var(--navy);font-size:1.5rem;line-height:1}
+.open button::after{content:"−"}
+.ans{display:grid;grid-template-rows:0fr;visibility:hidden;transition:.3s}
+.open .ans{grid-template-rows:1fr;visibility:visible}
+.ans>div{overflow:hidden}
+.ans p{padding-bottom:1.1rem;color:var(--muted)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.35rem;font-size:.95rem;font-weight:600}
+input,select,textarea{width:100%;padding:.8rem;border:1px solid #8B95A5;border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}
+.full{grid-column:1/-1}
 
-        .cta-btn {
-            background-color: #f4a261;
-            color: #fff;
-            padding: 15px 30px;
-            text-decoration: none;
-            font-size: 1.1rem;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-
-        .cta-btn:hover { background-color: #e76f51; }
-
-        /* About Section */
-        .about {
-            text-align: center;
-            padding: 60px 20px;
-            background-color: var(--light-green);
-        }
-
-        .about h2 { color: var(--primary-green); margin-bottom: 20px; }
-        .about p { max-width: 700px; margin: 0 auto; font-size: 1.1rem; }
-
-        /* Services Section */
-        .services {
-            padding: 60px 5%;
-            text-align: center;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .service-card {
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            overflow: hidden;
-            transition: transform 0.3s;
-        }
-
-        .service-card:hover { transform: translateY(-5px); }
-
-        .service-card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .service-content { padding: 20px; }
-        .service-content h3 { color: var(--primary-green); margin-bottom: 10px; }
-
-        /* Footer / Contact */
-        footer {
-            background-color: var(--dark-text);
-            color: var(--light-text);
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        footer a { color: #f4a261; text-decoration: none; }
-    </style>
+/* ---------- Footer, mobile bar, motion ---------- */
+footer{background:var(--ink);color:#fff;padding:3rem 0;font-size:.95rem}
+.mbar{display:none}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:860px){
+  html{scroll-padding-top:115px}
+  nav{flex-wrap:wrap;gap:.5rem .75rem}
+  .logo{font-size:1rem}
+  .links{order:3;width:100%;justify-content:space-between;overflow-x:auto;gap:1rem}
+  .tel{display:none}
+  .hero,.split,.grid{grid-template-columns:1fr}
+  .hero{padding:2.5rem 0}
+  .tiled,.ba{aspect-ratio:4/3}
+  .stats ul{grid-template-columns:1fr 1fr}
+  section{padding:3.5rem 0}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom))}
+}
+@media (max-width:600px){form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .ans{transition:none}
+}
+</style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
 
-    <nav>
-        <h1>Paul & Bash</h1>
-        <div>San Jose, CA</div>
-    </nav>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top">Cruz Construction DC</a>
+    <ul class="links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="tel" href="tel:+12025550123">(202) 555-0123</a>
+    <a class="btn" href="#quote">Free Estimate</a>
+  </nav>
+</header>
 
-    <section class="hero">
-        <h2>Exceptional Quality. Local Roots.</h2>
-        <p>We are a small, dedicated landscaping team serving San Jose and the greater Bay Area. We don't just mow lawns; we craft outdoor living spaces.</p>
-        <a href="#contact" class="cta-btn">Get a Free Estimate</a>
-    </section>
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>10+ years of getting DMV tile, plumbing and remodels right.</h1>
+      <p>Honest pricing with no surprise fees, clean job sites, and happy clients who call us back for the next project.</p>
+      <div class="actions">
+        <a class="btn" href="#quote">Request a Free Quote</a>
+        <a class="btn alt" href="tel:+12025550123">Call Now</a>
+      </div>
+      <ul class="trust">
+        <li>Free estimates</li><li>Clean job sites</li><li>5-person crew</li><li>DC, MD and Northern VA</li>
+      </ul>
+    </div>
+    <!-- SWAP: hero photo -->
+    <div class="tiled"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=75" alt="Finished modern bathroom" fetchpriority="high"></div>
+  </section>
 
-    <section class="about">
-        <h2>Why Choose Paul & Bash?</h2>
-        <p>As a small business, we take the time to get every detail right. You aren't just an address on a massive route sheet. We deliver custom, high-end property maintenance and hardscaping with a personal touch that the big corporate crews simply can't match.</p>
-    </section>
+  <div class="stats">
+    <ul class="wrap reveal">
+      <li><b data-to="10" data-suffix="+">10+</b>Years in the DMV</li>
+      <li><b data-to="500" data-suffix="+">500+</b>Projects completed</li>
+      <li><b data-to="5" data-suffix="-Star">5-Star</b>Satisfaction</li>
+      <li><b data-to="100" data-suffix="%">100%</b>Transparent estimates</li>
+    </ul>
+  </div>
 
-    <section class="services">
-        <h2>Our Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <img src="https://images.unsplash.com/photo-1592424001809-8c4624d288d4?auto=format&fit=crop&w=500&q=60" alt="Lawn Care">
-                <div class="service-content">
-                    <h3>Precision Lawn Care</h3>
-                    <p>Expert mowing, edging, and seasonal fertilization to keep your property looking pristine year-round.</p>
-                </div>
-            </div>
-            <div class="service-card">
-                <img src="https://imag-1605810230434-7631ac76ec81?auto=format&fit=crop&w=500&q=60" alt="Hardscaping">
-                <div class="service-content">
-                    <h3>Custom Hardscaping</h3>
-                    <p>Beautiful stone pathways, patios, and retaining walls designed to elevate your outdoor space.</p>
-                </div>
-            </div>
-            <div class="service-card">
-                <img src="https://images.unsplash.com/photo-1416879598466-0bfdf8628ef5?auto=format&fit=crop&w=500&q=60" alt="Garden Maintenance">
-                <div class="service-content">
-                    <h3>Garden & Bed Maintenance</h3>
-                    <p>Weeding, mulching, and tailored planting to ensure your yard thrives in the California climate.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section id="services" class="wrap">
+    <h2 class="reveal">What we build and fix</h2>
+    <p class="lead reveal">One crew for the tile, the pipes and everything around them.</p>
+    <div class="grid">
+      <article class="card reveal">
+        <h3>Tile &amp; Stone</h3>
+        <ul><li>Custom showers</li><li>Floors</li><li>Backsplashes</li><li>Waterproofing</li></ul>
+        <a href="#quote" data-service="Tile & Stone">Quote my tile work</a>
+      </article>
+      <article class="card reveal">
+        <h3>Plumbing</h3>
+        <ul><li>Rough-ins</li><li>Fixture upgrades</li><li>Leak repairs</li><li>Bathroom reroutes</li></ul>
+        <a href="#quote" data-service="Plumbing">Quote my plumbing</a>
+      </article>
+      <article class="card reveal">
+        <h3>Construction &amp; Renovations</h3>
+        <ul><li>Full bathroom and kitchen remodels</li><li>Framing</li><li>Drywall</li><li>Finish carpentry</li></ul>
+        <a href="#quote" data-service="Construction & Renovations">Quote my remodel</a>
+      </article>
+    </div>
+  </section>
 
-    <footer id="contact">
-        <h2>Ready to transform your property?</h2>
-        <p>Serving San Jose and surrounding communities.</p>
-        <p>Email us at: <a href="mailto:hello@paulandbash.com">hello@paulandbash.com</a></p>
-        <p>Call us: (408) 555-0199</p>
-        <p style="margin-top: 30px; font-size: 0.9rem; color: #aaa;">&copy; 2026 Paul & Bash Property Landscape Services. All rights reserved.</p>
-    </footer>
+  <section class="wrap" aria-labelledby="ba-title">
+    <h2 id="ba-title" class="reveal">Bathroom remodel, before and after</h2>
+    <p class="lead reveal">Drag the handle to compare.</p>
+    <!-- SWAP: use two photos taken from the same spot, then delete "filter" from .ba .before -->
+    <div class="ba reveal" tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=75" alt="After" loading="lazy">
+      <img class="before" src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=75" alt="Before" loading="lazy">
+      <i></i><span class="badge">Before</span><span class="badge r">After</span>
+    </div>
+  </section>
 
+  <section id="work" class="wrap">
+    <h2 class="reveal">Recent work</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="tile" aria-pressed="false">Tile &amp; Stone</button>
+      <button type="button" data-f="plumbing" aria-pressed="false">Plumbing</button>
+      <button type="button" data-f="reno" aria-pressed="false">Renovations</button>
+    </div>
+    <!-- SWAP: gallery photos and captions -->
+    <div class="grid reveal">
+      <figure data-cat="tile"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=700&q=75" alt="Tiled shower and bath" loading="lazy"><figcaption>Custom Walk-In Shower — Capitol Hill, DC</figcaption></figure>
+      <figure data-cat="plumbing"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=75" alt="Bathroom vanity and fixtures" loading="lazy"><figcaption>Vanity and Fixture Upgrade — Arlington, VA</figcaption></figure>
+      <figure data-cat="reno"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=75" alt="Remodeled kitchen" loading="lazy"><figcaption>Kitchen Remodel — Alexandria, VA</figcaption></figure>
+      <figure data-cat="tile"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=75" alt="Stone and tile interior" loading="lazy"><figcaption>Stone Floor and Wall Tile — Bethesda, MD</figcaption></figure>
+      <figure data-cat="plumbing"><img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=700&q=75" alt="Plumbing repair in progress" loading="lazy"><figcaption>Leak Repair and Reroute — Silver Spring, MD</figcaption></figure>
+      <figure data-cat="reno"><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=700&q=75" alt="Renovated kitchen and dining area" loading="lazy"><figcaption>Kitchen Renovation — Fairfax, VA</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- SWAP: replace with real reviews (with permission) and remove the "Sample" labels -->
+  <section id="reviews" class="wrap">
+    <h2 class="reveal">What clients say</h2>
+    <div class="grid">
+      <blockquote class="card reveal"><span class="sample">Sample review</span><p>“Brian walked us through the price line by line, and the final bill matched. Our new shower looks sharp.”</p><cite>Client name, Arlington, VA</cite></blockquote>
+      <blockquote class="card reveal"><span class="sample">Sample review</span><p>“The crew found the leak behind our tub, fixed the pipe and retiled the wall. One team, one schedule.”</p><cite>Client name, Silver Spring, MD</cite></blockquote>
+      <blockquote class="card reveal"><span class="sample">Sample review</span><p>“We got clear updates every day, and they cleaned up before leaving. We’ll call them for the kitchen.”</p><cite>Client name, Capitol Hill, DC</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="about" class="wrap split">
+    <div class="reveal">
+      <h2>A five-person crew you can count on</h2>
+      <p>For more than 10 years, we’ve worked in homes across the DMV. We handle tile, plumbing and carpentry together, so your project doesn’t stall between trades.</p>
+      <p>Cruz Construction DC is locally owned and operated by its founder, Brian Cruz. Clients come back for fair pricing, clean job sites and precise work.</p>
+    </div>
+    <div class="reveal">
+      <h3>Where we work</h3>
+      <ul class="tags"><li>Capitol Hill</li><li>Arlington</li><li>Alexandria</li><li>Silver Spring</li><li>Bethesda</li><li>Fairfax</li></ul>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap">
+    <div class="narrow reveal">
+      <h2>Common questions</h2>
+      <div class="item">
+        <h3><button type="button" aria-expanded="false" aria-controls="a1">Are estimates free?</button></h3>
+        <div class="ans" id="a1"><div><p>Yes. Send the form or call us, and we’ll give you a clear estimate at no cost.</p></div></div>
+      </div>
+      <div class="item">
+        <h3><button type="button" aria-expanded="false" aria-controls="a2">What areas do you serve?</button></h3>
+        <div class="ans" id="a2"><div><p>Washington, DC, Maryland and Northern Virginia, including Capitol Hill, Arlington, Alexandria, Silver Spring, Bethesda and Fairfax.</p></div></div>
+      </div>
+      <div class="item">
+        <h3><button type="button" aria-expanded="false" aria-controls="a3">Can you do plumbing and tile on the same job?</button></h3>
+        <div class="ans" id="a3"><div><p>Yes. Our crew can move a drain, waterproof and set the tile, so you have one point of contact and one schedule.</p></div></div>
+      </div>
+      <div class="item">
+        <h3><button type="button" aria-expanded="false" aria-controls="a4">Will there be surprise fees?</button></h3>
+        <div class="ans" id="a4"><div><p>No. If something unexpected turns up behind a wall, we explain it and agree on the cost with you before doing the work.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="wrap">
+    <div class="narrow">
+      <h2>Request a free quote</h2>
+      <p class="lead">Tell us about the job and we’ll follow up.</p>
+      <!-- SWAP: YOUR_ID with your Formspree form ID -->
+      <form action="https://formspree.io/f/YOUR_ID" method="POST">
+        <input type="hidden" name="_subject" value="New quote request">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Phone or email<input name="contact" required></label>
+        <label>Zip code<input name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" title="5-digit zip code" required></label>
+        <label>Service needed
+          <select name="service" required>
+            <option value="">Choose a service</option>
+            <option>Tile &amp; Stone</option>
+            <option>Plumbing</option>
+            <option>Construction &amp; Renovations</option>
+            <option>More than one / not sure</option>
+          </select>
+        </label>
+        <label class="full">Project details<textarea name="details" rows="4"></textarea></label>
+        <button class="btn full" type="submit">Request a Free Quote</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Cruz Construction DC</strong></p>
+    <p>Serving Washington, DC, Maryland and Northern Virginia</p>
+    <p><a href="tel:+12025550123">(202) 555-0123</a></p>
+    <!-- Add license numbers here (e.g., Maryland MHIC number) -->
+    <p>© <span id="year">2027</span> Cruz Construction DC. Owned &amp; operated by Brian Cruz.</p>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn alt" href="tel:+12025550123">Call Now</a>
+  <a class="btn" href="#quote">Free Quote</a>
+</div>
+
+<script>
+const $$ = s => document.querySelectorAll(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Scroll progress bar
+const bar = document.getElementById('progress');
+addEventListener('scroll', () => {
+  const h = document.documentElement;
+  bar.style.width = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100 + '%';
+}, { passive: true });
+
+// Scroll reveal, plus stat counters when their block appears
+function count(el) {
+  const start = performance.now();
+  (function step(now) {
+    const p = Math.max(0, Math.min((now - start) / 1500, 1));
+    el.textContent = Math.round(el.dataset.to * p) + el.dataset.suffix;
+    if (p < 1) requestAnimationFrame(step);
+  })(start);
+}
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  if (!calm) e.target.querySelectorAll('[data-to]').forEach(count);
+  io.unobserve(e.target);
+}), { threshold: 0.1 });
+$$('.reveal').forEach(el => io.observe(el));
+
+// Gallery filter
+$$('.filters button').forEach(btn => btn.onclick = () => {
+  $$('.filters button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  $$('figure').forEach(f => f.hidden = btn.dataset.f !== 'all' && f.dataset.cat !== btn.dataset.f);
+});
+
+// Before/after slider: mouse, touch and arrow keys
+const ba = document.querySelector('.ba');
+const setPos = p => {
+  p = Math.max(0, Math.min(100, p));
+  ba.style.setProperty('--pos', p + '%');
+  ba.setAttribute('aria-valuenow', Math.round(p));
+};
+const drag = e => {
+  const r = ba.getBoundingClientRect();
+  setPos((e.clientX - r.left) / r.width * 100);
+};
+ba.addEventListener('pointerdown', e => { ba.setPointerCapture(e.pointerId); drag(e); });
+ba.addEventListener('pointermove', e => { if (ba.hasPointerCapture(e.pointerId)) drag(e); });
+ba.addEventListener('keydown', e => {
+  const move = { ArrowLeft: -5, ArrowRight: 5 }[e.key];
+  if (move) { e.preventDefault(); setPos(+ba.getAttribute('aria-valuenow') + move); }
+});
+
+// FAQ accordion
+$$('.item button').forEach(btn => btn.onclick = () =>
+  btn.setAttribute('aria-expanded', btn.closest('.item').classList.toggle('open')));
+
+// Service card links preselect the form dropdown
+$$('[data-service]').forEach(a => a.onclick = () =>
+  document.querySelector('select').value = a.dataset.service);
+</script>
 </body>
 </html>
