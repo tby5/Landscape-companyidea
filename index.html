@@ -18,117 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<style>
-/* ---------- Base ---------- */
-:root{--ink:#111827;--navy:#1E3A5F;--line:#D9DEE5;--muted:#4B5563;color-scheme:light}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font:400 1.0625rem/1.65 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
-img{display:block;width:100%;height:100%;object-fit:cover;background:#E5E9F0}
-a{color:inherit}
-h1,h2,h3{font-weight:800;line-height:1.12;letter-spacing:-.025em}
-h1{font-size:clamp(2.3rem,5.5vw,3.9rem)}
-h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.75rem}
-h3{font-size:1.25rem;margin-bottom:.6rem}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-section{padding:5rem 0}
-.lead{color:var(--muted);max-width:60ch;margin-bottom:2rem}
-.btn{display:inline-block;padding:.8rem 1.3rem;border:2px solid var(--navy);border-radius:3px;background:var(--navy);color:#fff;font:inherit;font-weight:600;text-decoration:none;text-align:center;cursor:pointer}
-.btn.alt{background:#fff;color:var(--navy)}
-:focus-visible{outline:3px solid #5B8DD6;outline-offset:2px}
-
-/* ---------- Progress bar and navbar ---------- */
-#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--navy);z-index:30}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:1.5rem;padding:.8rem 0}
-.logo{font-weight:800;font-size:1.15rem;text-decoration:none;white-space:nowrap;margin-right:auto}
-.links{display:flex;gap:1.25rem;list-style:none}
-.links a,.tel{text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap}
-nav .btn{padding:.45rem .8rem;font-size:.95rem;white-space:nowrap}
-
-/* ---------- Hero ---------- */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:4rem 0}
-.hero p{font-size:1.15rem;color:var(--muted);margin:1.25rem 0 2rem;max-width:50ch}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.trust{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem;font-weight:600}
-.tiled{position:relative;aspect-ratio:4/5}
-.tiled img{position:absolute;inset:0}
-/* "Grout lines" over the hero photo; delete this rule for a plain photo */
-.tiled::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 3px),#fff 0) 0 0/33.34% 100%,linear-gradient(transparent calc(100% - 3px),#fff 0) 0 0/100% 25%}
-
-/* ---------- Stats ---------- */
-.stats{background:var(--navy);color:#fff;padding:2.5rem 0}
-.stats ul{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;list-style:none;text-align:center}
-.stats b{display:block;font-size:2.3rem;line-height:1.3;font-variant-numeric:tabular-nums}
-
-/* ---------- Cards, slider, gallery ---------- */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.card{border:1px solid var(--line);border-radius:3px;padding:1.75rem}
-.card ul{padding-left:1.1rem;list-style:square;color:var(--muted);margin-bottom:1.25rem}
-.card a{color:var(--navy);font-weight:600}
-.ba{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;--pos:50%}
-.ba img{position:absolute;inset:0;pointer-events:none}
-.ba .before{filter:grayscale(1) sepia(.35) brightness(.7);clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
-.ba i{position:absolute;top:0;bottom:0;left:var(--pos);width:4px;margin-left:-2px;background:#fff}
-.ba i::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;border:3px solid #fff;display:grid;place-items:center;font:800 1.2rem sans-serif;white-space:nowrap}
-.badge{position:absolute;top:1rem;left:1rem;background:var(--ink);color:#fff;padding:.25rem .75rem;font-size:.85rem;font-weight:600}
-.badge.r{left:auto;right:1rem}
-.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0}
-.filters button{padding:.5rem 1rem;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-figure img{aspect-ratio:4/3;height:auto}
-figcaption{padding-top:.5rem;font-size:.95rem;font-weight:600}
-[hidden]{display:none!important}
-.sample{display:block;font-size:.8rem;color:var(--muted);margin-bottom:.75rem}
-blockquote p{margin-bottom:1rem}
-cite{font-style:normal;font-weight:600}
-
-/* ---------- About, FAQ, form ---------- */
-.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-.split p{margin-bottom:1rem}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;align-content:start}
-.tags li{border:1px solid var(--navy);color:var(--navy);border-radius:3px;padding:.35rem .85rem;font-weight:600;font-size:.9rem}
-.narrow{max-width:760px}
-.item{border-bottom:1px solid var(--line)}
-.item h3{margin:0;letter-spacing:normal}
-.item button{display:flex;justify-content:space-between;gap:1rem;width:100%;padding:1.1rem 0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.05rem;font-weight:600;text-align:left;cursor:pointer}
-.item button::after{content:"+";color:var(--navy);font-size:1.5rem;line-height:1}
-.open button::after{content:"−"}
-.ans{display:grid;grid-template-rows:0fr;visibility:hidden;transition:.3s}
-.open .ans{grid-template-rows:1fr;visibility:visible}
-.ans>div{overflow:hidden}
-.ans p{padding-bottom:1.1rem;color:var(--muted)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-label{display:grid;gap:.35rem;font-size:.95rem;font-weight:600}
-input,select,textarea{width:100%;padding:.8rem;border:1px solid #8B95A5;border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:1rem}
-.full{grid-column:1/-1}
-
-/* ---------- Footer, mobile bar, motion ---------- */
-footer{background:var(--ink);color:#fff;padding:3rem 0;font-size:.95rem}
-.mbar{display:none}
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
-.js .reveal.in{opacity:1;transform:none}
-@media (max-width:860px){
-  html{scroll-padding-top:115px}
-  nav{flex-wrap:wrap;gap:.5rem .75rem}
-  .logo{font-size:1rem}
-  .links{order:3;width:100%;justify-content:space-between;overflow-x:auto;gap:1rem}
-  .tel{display:none}
-  .hero,.split,.grid{grid-template-columns:1fr}
-  .hero{padding:2.5rem 0}
-  .tiled,.ba{aspect-ratio:4/3}
-  .stats ul{grid-template-columns:1fr 1fr}
-  section{padding:3.5rem 0}
-  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom))}
-}
-@media (max-width:600px){form{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .reveal{opacity:1;transform:none;transition:none}
-  .ans{transition:none}
-}
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -142,6 +32,7 @@ footer{background:var(--ink);color:#fff;padding:3rem 0;font-size:.95rem}
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="planner.html">Design yours</a></li>
     </ul>
     <a class="tel" href="tel:+12025550123">(202) 555-0123</a>
     <a class="btn" href="#quote">Free Estimate</a>
@@ -196,6 +87,11 @@ footer{background:var(--ink);color:#fff;padding:3rem 0;font-size:.95rem}
     </div>
   </section>
 
+  <section class="wrap promo reveal">
+    <div><h2>See your shower before we build it</h2><p>Try tile patterns and colors, then check a ballpark range.</p></div>
+    <a class="btn" href="planner.html">Open the design studio</a>
+  </section>
+
   <section class="wrap" aria-labelledby="ba-title">
     <h2 id="ba-title" class="reveal">Bathroom remodel, before and after</h2>
     <p class="lead reveal">Drag the handle to compare.</p>
@@ -217,7 +113,7 @@ footer{background:var(--ink);color:#fff;padding:3rem 0;font-size:.95rem}
     </div>
     <!-- SWAP: gallery photos and captions -->
     <div class="grid reveal">
-      <figure data-cat="tile"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=700&q=75" alt="Tiled shower and bath" loading="lazy"><figcaption>Custom Walk-In Shower — Capitol Hill, DC</figcaption></figure>
+      <figure data-cat="tile"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=700&q=75" alt="Tiled shower and bath" loading="lazy"><figcaption>Custom Walk-In Shower — Capitol Hill, DC<br><a href="case-study.html">See how it was built</a></figcaption></figure>
       <figure data-cat="plumbing"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=700&q=75" alt="Bathroom vanity and fixtures" loading="lazy"><figcaption>Vanity and Fixture Upgrade — Arlington, VA</figcaption></figure>
       <figure data-cat="reno"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=700&q=75" alt="Remodeled kitchen" loading="lazy"><figcaption>Kitchen Remodel — Alexandria, VA</figcaption></figure>
       <figure data-cat="tile"><img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=700&q=75" alt="Stone and tile interior" loading="lazy"><figcaption>Stone Floor and Wall Tile — Bethesda, MD</figcaption></figure>
@@ -368,6 +264,22 @@ ba.addEventListener('keydown', e => {
 // FAQ accordion
 $$('.item button').forEach(btn => btn.onclick = () =>
   btn.setAttribute('aria-expanded', btn.closest('.item').classList.toggle('open')));
+
+// Prefill the form from the design studio
+const q = new URLSearchParams(location.search);
+if (q.has('details')) document.querySelector('textarea').value = q.get('details');
+if (q.has('service')) document.querySelector('select').value = q.get('service');
+
+// Tap a project photo to enlarge it
+const box = document.createElement('dialog');
+box.className = 'lb';
+box.onclick = () => box.close();
+document.body.append(box);
+$$('figure img').forEach(img => {
+  img.tabIndex = 0;
+  img.onclick = () => { box.replaceChildren(img.cloneNode()); box.showModal(); };
+  img.onkeydown = e => { if (e.key === 'Enter') img.onclick(); };
+});
 
 // Service card links preselect the form dropdown
 $$('[data-service]').forEach(a => a.onclick = () =>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design Your Shower Tile | Cruz Construction DC</title>
+<meta name="description" content="Preview tile patterns and colors and see a ballpark range for your DMV tile or bathroom project.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="logo" href="index.html">Cruz Construction DC</a>
+  <ul class="links"><li><a href="index.html">Home</a></li><li><a href="index.html#work">Work</a></li><li><a href="case-study.html">Sample project</a></li></ul>
+  <a class="btn" href="index.html#quote">Free Estimate</a>
+</nav></header>
+
+<main class="wrap">
+  <section>
+    <h1>Design your shower wall</h1>
+    <p class="lead">Pick a pattern, tile color and grout. Screen colors are approximate.</p>
+    <div class="studio">
+      <canvas width="800" height="600" role="img" aria-label="Tile pattern preview"></canvas>
+      <div>
+        <strong>Pattern</strong><div class="filters" id="p"></div>
+        <strong>Tile color</strong><div class="filters" id="t"></div>
+        <strong>Grout</strong><div class="filters" id="g"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="narrow">
+    <h2>Ballpark estimate</h2>
+    <p class="lead">Sample rates for demonstration. This is not a quote.</p>
+    <label>Project<select id="job"><option>Tile shower</option><option>Bathroom remodel</option><option>Kitchen backsplash</option></select></label>
+    <label>Size: <output id="sizeOut"></output><input id="size" type="range" min="20" max="200" step="5" value="80"></label>
+    <label>Finish<select id="finish"><option value="1">Standard</option><option value="1.35">Premium</option></select></label>
+    <p class="price" id="price" aria-live="polite"></p>
+    <a class="btn" id="send">Send my design for a real quote</a>
+  </section>
+</main>
+
+<div class="mbar"><a class="btn alt" href="tel:+12025550123">Call Now</a><a class="btn" href="index.html#quote">Free Quote</a></div>
+
+<script>
+// EDIT: replace these sample rates with real ones: [base price, price per sq ft]
+const RATES = { 'Tile shower': [2500, 30], 'Bathroom remodel': [12000, 90], 'Kitchen backsplash': [500, 28] };
+
+const OPTIONS = {
+  p: [['subway', 'Subway'], ['stacked', 'Stacked'], ['herringbone', 'Herringbone'], ['hex', 'Hexagon']],
+  t: [['#F4F4F0', 'Porcelain'], ['#9DB8AA', 'Sage'], ['#0F5E63', 'Deep teal'], ['#D6C6AA', 'Sand'], ['#30383C', 'Charcoal']],
+  g: [['#A7B0B2', 'Gray'], ['#FFFFFF', 'White'], ['#3B4246', 'Dark']]
+};
+const state = { p: 'subway', t: '#F4F4F0', g: '#A7B0B2' };
+const $ = id => document.getElementById(id);
+const ctx = document.querySelector('canvas').getContext('2d');
+const tile = (x, y, w, h) => ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
+const label = key => OPTIONS[key].find(o => o[0] === state[key])[1];
+
+function draw() {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = state.g;
+  ctx.fillRect(0, 0, 800, 600);
+  ctx.fillStyle = state.t;
+  if (state.p === 'subway' || state.p === 'stacked') {
+    const sub = state.p === 'subway', w = sub ? 160 : 60, h = sub ? 75 : 200;
+    for (let row = 0; row * h < 600; row++)
+      for (let x = sub && row % 2 ? -w / 2 : 0; x < 800; x += w) tile(x, row * h, w, h);
+  } else if (state.p === 'herringbone') {
+    const u = 34;
+    ctx.translate(400, 300);
+    ctx.rotate(Math.PI / 4);
+    for (let x = -18; x < 18; x++)
+      for (let y = -18; y < 18; y++) {
+        const m = ((x - y) % 6 + 6) % 6;
+        if (m === 0) tile(x * u, y * u, u * 3, u);
+        if (m === 5) tile(x * u, y * u, u, u * 3);
+      }
+  } else {
+    const r = 38, w = Math.sqrt(3) * r;
+    for (let j = 0; j * r * 1.5 < 640; j++)
+      for (let i = 0; i * w < 860; i++) {
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = Math.PI / 3 * k + Math.PI / 6;
+          ctx.lineTo(i * w + (j % 2) * w / 2 + (r - 2.5) * Math.cos(a), j * r * 1.5 + (r - 2.5) * Math.sin(a));
+        }
+        ctx.fill();
+      }
+  }
+}
+
+function update() {
+  const job = $('job').value, size = +$('size').value, [base, rate] = RATES[job];
+  const mid = (base + rate * size) * $('finish').value;
+  const money = n => '$' + (Math.round(n / 100) * 100).toLocaleString('en-US');
+  const range = money(mid * 0.85) + ' – ' + money(mid * 1.15);
+  $('sizeOut').textContent = size + ' sq ft';
+  $('price').textContent = range;
+  const details = `${job}, about ${size} sq ft, ${$('finish').selectedOptions[0].text} finish. ` +
+    `Design: ${label('p')} pattern, ${label('t')} tile, ${label('g')} grout.`;
+  const service = job === 'Bathroom remodel' ? 'Construction & Renovations' : 'Tile & Stone';
+  $('send').href = 'index.html?' + new URLSearchParams({ service, details }) + '#quote';
+}
+
+for (const [key, list] of Object.entries(OPTIONS)) {
+  for (const [value, name] of list) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    if (key !== 'p') {
+      const dot = document.createElement('span');
+      dot.className = 'sw';
+      dot.style.background = value;
+      b.append(dot);
+    }
+    b.append(name);
+    b.setAttribute('aria-pressed', state[key] === value);
+    b.onclick = () => {
+      state[key] = value;
+      [...$(key).children].forEach(x => x.setAttribute('aria-pressed', x === b));
+      draw();
+      update();
+    };
+    $(key).append(b);
+  }
+}
+['job', 'size', 'finish'].forEach(id => $(id).oninput = update);
+draw();
+update();
+</script>
+</body>
+</html>

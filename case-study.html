@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample Project: Capitol Hill Shower | Cruz Construction DC</title>
+<meta name="description" content="A sample walk-in shower project, shown stage by stage from demolition to finish.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main">
+  <a class="logo" href="index.html">Cruz Construction DC</a>
+  <ul class="links"><li><a href="index.html">Home</a></li><li><a href="index.html#work">Work</a></li><li><a href="planner.html">Design yours</a></li></ul>
+  <a class="btn" href="index.html#quote">Free Estimate</a>
+</nav></header>
+
+<main class="wrap">
+  <section>
+    <!-- SWAP: replace this sample with a real job and remove the notice -->
+    <span class="sample">Sample project for demonstration, with stock photography</span>
+    <h1>Walk-in shower, Capitol Hill</h1>
+    <p class="lead">One crew handling demolition, plumbing, waterproofing, tile and finish work.</p>
+    <div class="ba" style="cursor:auto"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1400&q=75" alt="Finished shower and bath"></div>
+  </section>
+  <section class="narrow">
+    <h2>How the job comes together</h2>
+    <div class="filters" aria-label="Project stages"></div>
+    <progress max="5" value="1" aria-label="Stage"></progress>
+    <p id="stage" class="lead" aria-live="polite"></p>
+    <a class="btn" href="index.html?service=Tile+%26+Stone#quote">Quote a project like this</a>
+  </section>
+</main>
+
+<div class="mbar"><a class="btn alt" href="tel:+12025550123">Call Now</a><a class="btn" href="index.html#quote">Free Quote</a></div>
+
+<script>
+const STAGES = [
+  ['Demolition', 'Protect floors and doorways, remove the old tub and tile, and haul away debris.'],
+  ['Plumbing', 'Move the drain and supply lines to suit the new layout, then check for leaks.'],
+  ['Waterproofing', 'Seal the pan, walls, niche and corners before any tile goes up.'],
+  ['Tile', 'Lay out the pattern for balanced cuts, set the tile and grout.'],
+  ['Finish', 'Install trim and fixtures, clean the site and walk through it with the homeowner.']
+];
+const bar = document.querySelector('.filters');
+STAGES.forEach(([name, text], i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = name;
+  b.onclick = () => {
+    [...bar.children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.getElementById('stage').textContent = text;
+    document.querySelector('progress').value = i + 1;
+  };
+  bar.append(b);
+});
+bar.firstChild.click();
+</script>
+</body>
+</html>
