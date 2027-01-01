@@ -3,38 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sample Project: Capitol Hill Shower | Cruz Construction DC</title>
+<title>Sample Washington DC Projects | Cruz Construction DC</title>
 <meta name="description" content="A sample walk-in shower project, shown stage by stage from demolition to finish.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><nav class="wrap" aria-label="Main">
-  <a class="logo" href="index.html">Cruz Construction DC</a>
-  <ul class="links"><li><a href="index.html">Home</a></li><li><a href="index.html#work">Work</a></li><li><a href="planner.html">Design yours</a></li></ul>
-  <a class="btn" href="index.html#quote">Free Estimate</a>
-</nav></header>
-
+<script src="site.js"></script>
 <main class="wrap">
-  <section>
-    <!-- SWAP: replace this sample with a real job and remove the notice -->
-    <span class="sample">Sample project for demonstration, with stock photography</span>
-    <h1>Walk-in shower, Capitol Hill</h1>
-    <p class="lead">One crew handling demolition, plumbing, waterproofing, tile and finish work.</p>
-    <div class="ba" style="cursor:auto"><img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=1400&q=75" alt="Finished shower and bath"></div>
-  </section>
   <section class="narrow">
-    <h2>How the job comes together</h2>
-    <div class="filters" aria-label="Project stages"></div>
+    <span class="sample">Sample projects for demonstration. Replace with real jobs.</span>
+    <h1>Washington DC Project Stories</h1>
+    <div class="filters" id="jobs"></div>
+    <h2 id="name"></h2>
+    <p class="lead" id="specs"></p>
+    <h3>How The Job Comes Together</h3>
+    <div class="filters" id="steps"></div>
     <progress max="5" value="1" aria-label="Stage"></progress>
     <p id="stage" class="lead" aria-live="polite"></p>
-    <a class="btn" href="index.html?service=Tile+%26+Stone#quote">Quote a project like this</a>
+    <div class="shots" id="shots"></div>
+    <a class="btn" href="index.html?service=Tile+%26+Stone#quote">Quote A Project Like This</a>
   </section>
 </main>
-
-<div class="mbar"><a class="btn alt" href="tel:+12025550123">Call Now</a><a class="btn" href="index.html#quote">Free Quote</a></div>
-
 <script>
+// Photos: add job1-stage1-a.jpg, job1-stage1-b.jpg and so on. Missing files stay hidden.
+const JOBS = ['Capitol Hill Walk-In Shower', 'Georgetown Bathroom Remodel', 'Petworth Kitchen Backsplash'].map(name => ({
+  name, specs: 'Timeline: [add]. Tile: [add]. Waterproofing: [add].'
+}));
 const STAGES = [
   ['Demolition', 'Protect floors and doorways, remove the old tub and tile, and haul away debris.'],
   ['Plumbing', 'Move the drain and supply lines to suit the new layout, then check for leaks.'],
@@ -42,19 +37,34 @@ const STAGES = [
   ['Tile', 'Lay out the pattern for balanced cuts, set the tile and grout.'],
   ['Finish', 'Install trim and fixtures, clean the site and walk through it with the homeowner.']
 ];
-const bar = document.querySelector('.filters');
-STAGES.forEach(([name, text], i) => {
+const $ = id => document.getElementById(id);
+let job = 0, step = 0;
+const press = (box, i) => [...$(box).children].forEach((b, n) => b.setAttribute('aria-pressed', n === i));
+function show() {
+  press('jobs', job);
+  press('steps', step);
+  $('name').textContent = JOBS[job].name;
+  $('specs').textContent = JOBS[job].specs;
+  $('stage').textContent = STAGES[step][1];
+  document.querySelector('progress').value = step + 1;
+  $('shots').replaceChildren(...['a', 'b'].map(x => {
+    const img = new Image();
+    img.alt = `${JOBS[job].name}, ${STAGES[step][0]}`;
+    img.onerror = () => img.remove();
+    img.src = `job${job + 1}-stage${step + 1}-${x}.jpg`;
+    return img;
+  }));
+}
+function add(box, label, pick) {
   const b = document.createElement('button');
   b.type = 'button';
-  b.textContent = name;
-  b.onclick = () => {
-    [...bar.children].forEach(x => x.setAttribute('aria-pressed', x === b));
-    document.getElementById('stage').textContent = text;
-    document.querySelector('progress').value = i + 1;
-  };
-  bar.append(b);
-});
-bar.firstChild.click();
+  b.textContent = label;
+  b.onclick = () => { pick(); show(); };
+  $(box).append(b);
+}
+JOBS.forEach((j, i) => add('jobs', j.name.split(' ')[0] === 'Capitol' ? 'Capitol Hill' : j.name.split(' ')[0], () => job = i));
+STAGES.forEach(([n], i) => add('steps', n, () => step = i));
+show();
 </script>
 </body>
 </html>

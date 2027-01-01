@@ -1,6 +1,6 @@
 
 /* ---------- Base ---------- */
-:root{--ink:#10262E;--navy:#0F5E63;--copper:#A9521F;--mist:#EEF5F4;--line:#D5E2E1;--muted:#47595F;color-scheme:light}
+:root{--ink:#0B1C22;--navy:#0A3F44;--copper:#833D14;--mist:#DDE8E6;--line:#BCCFCD;--muted:#34474D;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font:400 1.0625rem/1.65 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
@@ -34,7 +34,7 @@ nav .btn{padding:.45rem .8rem;font-size:.95rem;white-space:nowrap}
 .tiled{position:relative;aspect-ratio:4/5}
 .tiled img{position:absolute;inset:0}
 /* "Grout lines" over the hero photo; delete this rule for a plain photo */
-.tiled::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 3px),#fff 0) 0 0/33.34% 100%,linear-gradient(transparent calc(100% - 3px),#fff 0) 0 0/100% 25%}
+.tiled.grout::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(100% - 3px),#fff 0) 0 0/33.34% 100%,linear-gradient(transparent calc(100% - 3px),#fff 0) 0 0/100% 25%}
 
 /* ---------- Stats ---------- */
 .stats{background:var(--navy);color:#fff;padding:2.5rem 0}
@@ -110,7 +110,7 @@ footer{background:var(--ink);color:#fff;padding:3rem 0;font-size:.95rem}
 }
 
 /* ---------- Tinted bands, promo, studio, lightbox ---------- */
-#reviews,#quote{background:var(--mist);box-shadow:0 0 0 100vmax var(--mist);clip-path:inset(0 -100vmax)}
+#reviews,#quote{width:100%;padding-inline:max(1.25rem,50% - 560px);background:var(--mist)}
 .card{background:#fff;border-top:4px solid var(--copper)}
 .promo{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between;background:var(--ink);color:#fff;padding:2.5rem;border-radius:3px}
 .studio{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:start}
@@ -125,3 +125,9 @@ progress{width:100%;accent-color:var(--copper)}
 .lb::backdrop{background:rgba(5,20,25,.85)}
 figure img{cursor:zoom-in}
 @media (max-width:860px){.studio{grid-template-columns:1fr}.promo{padding:1.75rem}}
+
+body{background:#F3F6F5}
+h1,h2,h3,.btn,.filters button,.item button,.links a,figcaption,strong,.badge{text-transform:capitalize}
+.media-frame{aspect-ratio:16/9;overflow:hidden;border-radius:3px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.5rem}
+.shots img{aspect-ratio:4/3;height:auto}

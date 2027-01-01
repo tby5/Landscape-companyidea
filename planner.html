@@ -3,18 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Design Your Shower Tile | Cruz Construction DC</title>
+<title>Design Your Shower Tile | Washington DC | Cruz Construction DC</title>
 <meta name="description" content="Preview tile patterns and colors and see a ballpark range for your DMV tile or bathroom project.">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header><nav class="wrap" aria-label="Main">
-  <a class="logo" href="index.html">Cruz Construction DC</a>
-  <ul class="links"><li><a href="index.html">Home</a></li><li><a href="index.html#work">Work</a></li><li><a href="case-study.html">Sample project</a></li></ul>
-  <a class="btn" href="index.html#quote">Free Estimate</a>
-</nav></header>
-
+<script src="site.js"></script>
 <main class="wrap">
   <section>
     <h1>Design your shower wall</h1>
@@ -31,16 +26,14 @@
 
   <section class="narrow">
     <h2>Ballpark estimate</h2>
-    <p class="lead">Sample rates for demonstration. This is not a quote.</p>
+    <p class="lead">Sample rates for demonstration. This is not a quote. It excludes permits, plumbing repairs behind walls, and demolition haul-away.</p>
     <label>Project<select id="job"><option>Tile shower</option><option>Bathroom remodel</option><option>Kitchen backsplash</option></select></label>
-    <label>Size: <output id="sizeOut"></output><input id="size" type="range" min="20" max="200" step="5" value="80"></label>
+    <label for="size">Size: <output id="sizeOut"></output></label><input id="size" type="range" min="20" max="200" step="5" value="80">
     <label>Finish<select id="finish"><option value="1">Standard</option><option value="1.35">Premium</option></select></label>
     <p class="price" id="price" aria-live="polite"></p>
     <a class="btn" id="send">Send my design for a real quote</a>
   </section>
 </main>
-
-<div class="mbar"><a class="btn alt" href="tel:+12025550123">Call Now</a><a class="btn" href="index.html#quote">Free Quote</a></div>
 
 <script>
 // EDIT: replace these sample rates with real ones: [base price, price per sq ft]
@@ -53,12 +46,16 @@ const OPTIONS = {
 };
 const state = { p: 'subway', t: '#F4F4F0', g: '#A7B0B2' };
 const $ = id => document.getElementById(id);
-const ctx = document.querySelector('canvas').getContext('2d');
+const canvas = document.querySelector('canvas');
+const dpr = window.devicePixelRatio || 1;
+canvas.width = 800 * dpr;
+canvas.height = 600 * dpr;
+const ctx = canvas.getContext('2d');
 const tile = (x, y, w, h) => ctx.fillRect(x + 2, y + 2, w - 4, h - 4);
 const label = key => OPTIONS[key].find(o => o[0] === state[key])[1];
 
 function draw() {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = state.g;
   ctx.fillRect(0, 0, 800, 600);
   ctx.fillStyle = state.t;
